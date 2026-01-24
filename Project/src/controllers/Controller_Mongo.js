@@ -1,4 +1,4 @@
-import users from "../dao/userDb.js"
+
 import userDao from '../dao/userDao.js'
 
 const authController= {
@@ -25,7 +25,7 @@ const authController= {
     }
 },
 
-    register : (req,res)=>{
+    register : async (req,res)=>{
         const {email,name,password} = req.body;
         if(!name || !email || !password){
             return res.status(400).json({
@@ -33,27 +33,33 @@ const authController= {
             });
         }
     
-        const user = users.find(u => u.email ===email);
-        if(user){
-            return res.status(400).json({
-                message: `User already exist with email: ${email}`
-            });
-        }
-        const newUser = {
-            id: users.length +1,
-            name: name,
-            email: email,
-            password: password,
-        }
-    
-        users.push(newUser);
-    
+        const user = await userDao.create({
+        
+            name:name,
+            email:email,
+            password:password
+        })
+        .then (u=>{
         return res.status(201).json({
             message: 'user registered',
             user: {
-                id: newUser.id
+                id: u._id
             }
         })
+    })
+    .catch(error=>{
+        if(error.code === 'User_Exist'){
+            console.log(error);
+            return res.status(400).json({
+                message:"User with the email already exist"
+            });
+        }
+        else{
+            return res.status(500).json({
+                message:"Internal Server error"
+            });
+        }
+    })
     }
 }
 export default authController;
