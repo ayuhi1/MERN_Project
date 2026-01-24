@@ -1,11 +1,11 @@
 import express from 'express';
 import Routes from './Project/src/routes/Route_mongo.js';
-import mongoose from '';
+import mongoose from 'mongoose';
 
 const app=express();
 
 app.use(express.json());  //MiddleWare 
-mongoose.connect('mongodb://localhost:27017/Project')
+mongoose.connect('')
 .then(()=>{
     console.log('MongoDb connected')
     console.log("DB NAME:", mongoose.connection.name);
