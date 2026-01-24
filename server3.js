@@ -1,3 +1,5 @@
+import  dotenv from 'dotenv';
+dotenv.config();
 import express from 'express';
 import Routes from './Project/src/routes/Route_mongo.js';
 import mongoose from 'mongoose';
@@ -5,7 +7,7 @@ import mongoose from 'mongoose';
 const app=express();
 
 app.use(express.json());  //MiddleWare 
-mongoose.connect('')
+mongoose.connect(process.env.MongoDb_Connection_url)
 .then(()=>{
     console.log('MongoDb connected')
     console.log("DB NAME:", mongoose.connection.name);
